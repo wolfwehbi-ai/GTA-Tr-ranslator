@@ -1,1 +1,67 @@
 
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#090b10">
+<title>GTA Translator</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#090b10;color:#fff;font-family:Arial,sans-serif}
+header{padding:22px;background:#11151d;border-bottom:1px solid #292d38}
+.logo{font-size:24px;font-weight:bold;color:#ff424c}
+.logo span{color:white}
+.sub{color:#9299a8;font-size:12px;margin-top:6px}
+main{max-width:650px;margin:auto;padding:16px}
+.panel{background:#151a24;border:1px solid #292f3c;border-radius:18px;padding:15px;margin-bottom:15px}
+h3{font-size:15px;margin:0 0 13px}
+.camera{height:260px;background:#05070b;border-radius:13px;display:flex;align-items:center;justify-content:center;overflow:hidden;position:relative}
+video{width:100%;height:100%;object-fit:contain}
+.placeholder{color:#7c8493;text-align:center}
+.controls{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+button,select{background:#252c39;color:white;border:1px solid #3b4352;padding:12px;border-radius:10px;font-size:13px}
+button{cursor:pointer}
+.primary{background:#e83b48;border:0;font-weight:bold}
+.zoom{flex:1}
+input[type=range]{width:100%;accent-color:#ef414b}
+label{display:block;color:#abb2c0;font-size:12px;margin:12px 0 7px}
+select{width:100%}
+.status{color:#aab1bd;font-size:12px;margin-top:10px}
+.output{background:#0d1119;padding:14px;border-radius:12px;line-height:1.8;min-height:65px}
+.original{color:#aeb6c4}
+.translated{color:#ff747c;font-size:17px;font-weight:bold}
+.small{font-size:11px;color:#9299a8;line-height:1.7}
+</style>
+</head>
+<body>
+<header>
+<div class="logo">GTA <span>TRANSLATOR</span></div>
+<div class="sub">AI GAME TRANSLATION STUDIO</div>
+</header>
+<main>
+<div class="panel">
+<h3>📷 كاميرا التلفزيون</h3>
+<div class="camera">
+<video id="video" autoplay muted playsinline></video>
+<div class="placeholder" id="placeholder">الكاميرا غير مشغّلة</div>
+</div>
+<div class="controls">
+<button class="primary" onclick="startCamera()">تشغيل الكاميرا</button>
+<button onclick="stopCamera()">إيقاف</button>
+</div>
+<label>التقريب Zoom: <span id="zoomValue">1x</span></label>
+<input type="range" id="zoom" min="1" max="5" step=".1" value="1" oninput="setZoom(this.value)">
+<div class="controls">
+<button class="zoom" onclick="setZoom(1)">1x</button>
+<button class="zoom" onclick="setZoom(2)">2x</button>
+<button class="zoom" onclick="setZoom(3)">3x</button>
+<button class="zoom" onclick="setZoom(4)">4x</button>
+<button class="zoom" onclick="setZoom(5)">5x</button>
+</div>
+<div class="status" id="cameraStatus">حالة الكاميرا: متوقفة</div>
+</div>
+</main>
+</body>
+</html>
+
